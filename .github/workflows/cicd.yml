@@ -1,10 +1,27 @@
 name: CI
+jobs:
+  all:
+    name: Build & Tests
+    uses: dailydevops/pipelines/.github/workflows/cicd-dotnet.yml@0.9.5
+    with:
+      dotnet-logging: ${{ inputs.dotnet-logging }}
+      dotnet-version: '6.x
 
-on:
+        7.x
+
+        8.x
+
+        '
+      enableSonarQube: true
+      solution: ./Http.Correlation.sln
+    secrets: inherit
+'on':
   push:
-    branches: [ main ]
+    branches:
+    - main
   pull_request:
-    branches: [ main ]
+    branches:
+    - main
   workflow_dispatch:
     inputs:
       dotnet-logging:
@@ -12,22 +29,8 @@ on:
         type: choice
         default: minimal
         options:
-          - quiet
-          - minimal
-          - normal
-          - detailed
-          - diagnostic
-
-jobs:
-  all:
-    name: Build & Tests
-    uses: dailydevops/pipelines/.github/workflows/cicd-dotnet.yml@0.9.5
-    with:
-      dotnet-logging: ${{ inputs.dotnet-logging }}
-      dotnet-version: |
-        6.x
-        7.x
-        8.x
-      enableSonarQube: true
-      solution: ./Http.Correlation.sln
-    secrets: inherit
+        - quiet
+        - minimal
+        - normal
+        - detailed
+        - diagnostic
